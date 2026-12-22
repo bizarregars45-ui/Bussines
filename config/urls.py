@@ -11,6 +11,6 @@ urlpatterns = [
     path('register/', views.register, name='register'),
     path('applications/', views.applications, name='applications'),
     path('create/', views.create, name='create'),
-    path('admin-panel', views.admin_panel, name='admin-panel'),
+    path('admin-panel', views.admin_panel, name='admin_panel'),
     path('update-status/<int:id>/', views.update_status, name='update_status'),
 ]

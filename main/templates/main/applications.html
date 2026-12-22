@@ -1,0 +1,22 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block content %}
+<h2>Мои заявки</h2>
+<a href="/create/">Создать заявку</a>
+
+{% for app in apps %}
+    <p>{{ app.place_name }} | {{ app.start_date }} | {{ app.payment_method }} | {{ app.status }}</p>
+{% empty %}
+    <p>Заявок пока нет</p>
+{% endfor %}
+
+<a href="/login/">Сменить аккаунт</a>
+
+<h2>Оставить отзыв</h2>
+<textarea id="review" placeholder="Ваш отзыв"></textarea>
+<button onclick="sendReview()">Отправить</button>
+<p id="message"></p>
+
+<script src="{% static 'main/review.js' %}"></script>
+{% endblock %}
